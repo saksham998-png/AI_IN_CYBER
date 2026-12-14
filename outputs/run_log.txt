@@ -1,0 +1,54 @@
+[14:55:25] Ingesting + pseudonymising raw logs ...
+[14:55:31] Engineering features ...
+[14:55:35] Training Random Forest (80 trees) ...
+[14:55:41] Permutation importance (global XAI) ...
+[14:55:45] Training Isolation Forest + Autoencoder on benign behaviour ...
+[14:55:46] Risk fusion and alert generation ...
+[14:55:46] Zero-day simulation (ransomware withheld from training) ...
+[14:55:51] Explaining alerts with Shapley values ...
+[14:55:55] Adversarial evasion attack vs. baseline model ...
+[14:55:55] Adversarial training (2 rounds) ...
+[14:56:28] Adaptive attack vs. hardened model ...
+[14:56:31] Label-flip poisoning demo ...
+[14:56:52] Done. Key results:
+{
+  "rf_macro_f1": 0.9687609308980458,
+  "hybrid": {
+    "detection_rate": 0.9857142857142858,
+    "false_positive_rate": 0.032,
+    "precision": 0.9151193633952255,
+    "tp": 345,
+    "fp": 32,
+    "fn": 5,
+    "tn": 968
+  },
+  "zero_day": {
+    "rf_only_detects": 0.0,
+    "isolation_forest_detects": 1.0,
+    "autoencoder_detects": 1.0,
+    "hybrid_detects": 1.0,
+    "rf_only_predicted_as": {
+      "benign": 70,
+      "brute_force": 0,
+      "account_takeover": 0,
+      "c2_beacon": 0,
+      "data_exfiltration": 0,
+      "ransomware": 0
+    }
+  },
+  "adversarial": {
+    "evasion_rate_baseline_rf": 1.0,
+    "evasion_rate_baseline_hybrid": 0.2357142857142857,
+    "evasion_rate_hardened_rf": 0.36428571428571427,
+    "evasion_rate_hardened_hybrid": 0.07857142857142857
+  },
+  "poisoning": {
+    "flipped_labels": 84,
+    "flip_fraction_of_c2": 0.4,
+    "c2_recall_clean": 0.8857142857142857,
+    "c2_recall_poisoned": 0.8142857142857143,
+    "c2_recall_after_sanitisation": 0.8428571428571429,
+    "poisoned_samples_removed": 77,
+    "genuine_benign_removed": 60
+  }
+}

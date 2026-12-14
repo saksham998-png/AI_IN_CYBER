@@ -1,0 +1,389 @@
+{
+  "ingestion": {
+    "windows.csv": {
+      "rows": 6750,
+      "rejected": 0
+    },
+    "users.csv": {
+      "rows": 250,
+      "rejected": 0
+    },
+    "flows.csv": {
+      "rows": 326153,
+      "rejected": 0
+    },
+    "dns.csv": {
+      "rows": 104426,
+      "rejected": 0
+    },
+    "auth.csv": {
+      "rows": 61676,
+      "rejected": 0
+    },
+    "endpoint.csv": {
+      "rows": 600527,
+      "rejected": 0
+    },
+    "pseudonymisation": "HMAC-SHA256 (demo key - set AITDP_PSEUDO_KEY)"
+  },
+  "dataset": {
+    "windows": 6750,
+    "features": 27,
+    "class_counts": {
+      "benign": 5000,
+      "brute_force": 350,
+      "account_takeover": 350,
+      "c2_beacon": 350,
+      "data_exfiltration": 350,
+      "ransomware": 350
+    },
+    "hard_negative_windows": 750
+  },
+  "split": {
+    "train": 4050,
+    "validation": 1350,
+    "test": 1350
+  },
+  "rf_train_seconds": 5.9,
+  "rf": {
+    "per_class": {
+      "benign": {
+        "precision": 0.9909365558912386,
+        "recall": 0.984,
+        "f1": 0.9874560963371801,
+        "support": 1000
+      },
+      "brute_force": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 70
+      },
+      "account_takeover": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 70
+      },
+      "c2_beacon": {
+        "precision": 0.9253731343283582,
+        "recall": 0.8857142857142857,
+        "f1": 0.9051094890510949,
+        "support": 70
+      },
+      "data_exfiltration": {
+        "precision": 0.8625,
+        "recall": 0.9857142857142858,
+        "f1": 0.9200000000000002,
+        "support": 70
+      },
+      "ransomware": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 70
+      }
+    },
+    "macro_f1": 0.9687609308980458,
+    "accuracy": 0.9814814814814815,
+    "confusion": [
+      [
+        984,
+        0,
+        0,
+        5,
+        11,
+        0
+      ],
+      [
+        0,
+        70,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        70,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        62,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        69,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        70
+      ]
+    ],
+    "binary_auc": 0.9977571428571429,
+    "binary_ap": 0.9946751422130372,
+    "binary_at_0.5": {
+      "detection_rate": 0.9742857142857143,
+      "false_positive_rate": 0.016,
+      "precision": 0.9551820728291317,
+      "tp": 341,
+      "fp": 16,
+      "fn": 9,
+      "tn": 984
+    }
+  },
+  "permutation_importance": {
+    "new_geo": 0.1441,
+    "uniq_dst_ips": 0.0309,
+    "top_dst_share": 0.0267,
+    "file_write_rate": 0.0243,
+    "beacon_cv": 0.021,
+    "out_in_ratio": 0.0188,
+    "ext_dst_ratio": 0.0179,
+    "mean_duration": 0.0119,
+    "bytes_in": 0.0068,
+    "bytes_out": 0.0068,
+    "offhours": 0.0068,
+    "n_flows": 0.0063,
+    "ext_change_renames": 0.0049,
+    "dns_mean_entropy": 0.0043,
+    "high_entropy_write_ratio": 0.0024,
+    "uniq_usernames": 0.0017,
+    "new_device": 0.0013,
+    "uniq_dst_ports": 0.0001,
+    "shadow_copy_delete": 0.0,
+    "auth_attempts": 0.0,
+    "smb_fanout": 0.0,
+    "impossible_travel": 0.0,
+    "dns_txt_ratio": 0.0,
+    "mfa_denied": 0.0,
+    "dns_max_qlen": -0.0004,
+    "dns_queries": -0.0004,
+    "auth_fail_ratio": -0.0004
+  },
+  "anomaly": {
+    "isolation_forest": {
+      "auc": 0.9587457142857143,
+      "ap": 0.9010420600454399,
+      "at_99pct_benign": {
+        "detection_rate": 0.5485714285714286,
+        "false_positive_rate": 0.01,
+        "precision": 0.9504950495049505,
+        "tp": 192,
+        "fp": 10,
+        "fn": 158,
+        "tn": 990
+      },
+      "per_class_detection": {
+        "brute_force": 1.0,
+        "account_takeover": 0.7285714285714285,
+        "c2_beacon": 0.014285714285714285,
+        "data_exfiltration": 0.0,
+        "ransomware": 1.0
+      }
+    },
+    "autoencoder": {
+      "auc": 0.9729142857142857,
+      "ap": 0.9393865078932286,
+      "at_99pct_benign": {
+        "detection_rate": 0.6628571428571428,
+        "false_positive_rate": 0.004,
+        "precision": 0.9830508474576272,
+        "tp": 232,
+        "fp": 4,
+        "fn": 118,
+        "tn": 996
+      },
+      "per_class_detection": {
+        "brute_force": 1.0,
+        "account_takeover": 0.9857142857142858,
+        "c2_beacon": 0.07142857142857142,
+        "data_exfiltration": 0.2571428571428571,
+        "ransomware": 1.0
+      },
+      "final_train_mse": 0.15600092420055456
+    }
+  },
+  "hybrid": {
+    "auc": 0.99698,
+    "ap": 0.9937112678803627,
+    "at_alert_threshold": {
+      "detection_rate": 0.9857142857142858,
+      "false_positive_rate": 0.032,
+      "precision": 0.9151193633952255,
+      "tp": 345,
+      "fp": 32,
+      "fn": 5,
+      "tn": 968
+    },
+    "per_class_detection": {
+      "brute_force": 1.0,
+      "account_takeover": 1.0,
+      "c2_beacon": 0.9285714285714286,
+      "data_exfiltration": 1.0,
+      "ransomware": 1.0
+    },
+    "severity_counts": {
+      "CRITICAL": 309,
+      "HIGH": 40,
+      "MEDIUM": 28,
+      "LOW": 30
+    },
+    "hard_negative_fpr": 0.18120805369127516,
+    "normal_benign_fpr": 0.005875440658049354,
+    "fpr_by_hard_negative": {
+      "archive_compress": 0.08695652173913043,
+      "backup_job": 0.7307692307692307,
+      "it_admin_scan": 0.0,
+      "new_device_enrolment": 0.0,
+      "traveling_user": 0.0,
+      "forgot_password": 0.07692307692307693,
+      "updater_heartbeat": 0.21739130434782608
+    }
+  },
+  "zero_day": {
+    "rf_only_detects": 0.0,
+    "isolation_forest_detects": 1.0,
+    "autoencoder_detects": 1.0,
+    "hybrid_detects": 1.0,
+    "rf_only_predicted_as": {
+      "benign": 70,
+      "brute_force": 0,
+      "account_takeover": 0,
+      "c2_beacon": 0,
+      "data_exfiltration": 0,
+      "ransomware": 0
+    }
+  },
+  "xai_showcase": {
+    "alert_id": "AL-W004068",
+    "host": "h_66f375b1c633",
+    "class": "c2_beacon",
+    "confidence": 0.9029417956496237,
+    "risk": 90.72063467372176,
+    "severity": "CRITICAL",
+    "base_value": 0.0179957896026873,
+    "sum_phi": 0.8764270223760653,
+    "reasons": [
+      {
+        "feature": "beacon_cv",
+        "plain": "regularity of repeated connections",
+        "value": "very regular, like a timer (timing variation 0.09)",
+        "typical": "0.86",
+        "contribution_pct_points": 22.1,
+        "why_it_matters": "Normal computers contact servers irregularly; malware 'checks in' with its controller on a timer."
+      },
+      {
+        "feature": "top_dst_share",
+        "plain": "share of traffic going to a single server",
+        "value": "28%",
+        "typical": "15%",
+        "contribution_pct_points": 13.0,
+        "why_it_matters": "An unusually large share of its traffic went to one single server."
+      },
+      {
+        "feature": "uniq_dst_ips",
+        "plain": "number of different servers contacted",
+        "value": "19",
+        "typical": "25",
+        "contribution_pct_points": 13.0,
+        "why_it_matters": "On its own this is not alarming (lower than a typical device), but in combination with the signals above it matches the typical pattern of malware quietly 'phoning home' to an attacker."
+      },
+      {
+        "feature": "bytes_out",
+        "plain": "amount of data sent out",
+        "value": "26.5 KB",
+        "typical": "49.4 KB",
+        "contribution_pct_points": 9.7,
+        "why_it_matters": "On its own this is not alarming (lower than a typical device), but in combination with the signals above it matches the typical pattern of malware quietly 'phoning home' to an attacker."
+      }
+    ],
+    "counter_evidence": [],
+    "summary": "Device h_66f375b1c633 was flagged for possible **Malware C2 beaconing** (model confidence 90%, risk score 91/100, severity CRITICAL).\n\n**Why the system raised this alert (most important first):**\n1. The regularity of repeated connections was **very regular, like a timer (timing variation 0.09)** (typical device: timing variation 0.86). Normal computers contact servers irregularly; malware 'checks in' with its controller on a timer. *(+22.1 points of confidence)*\n2. The share of traffic going to a single server was **28%** (typical device: 15%). An unusually large share of its traffic went to one single server. *(+13.0 points of confidence)*\n3. The number of different servers contacted was **19** (typical device: 25). On its own this is not alarming (lower than a typical device), but in combination with the signals above it matches the typical pattern of malware quietly 'phoning home' to an attacker. *(+13.0 points of confidence)*\n4. The amount of data sent out was **26.5 KB** (typical device: 49.4 KB). On its own this is not alarming (lower than a typical device), but in combination with the signals above it matches the typical pattern of malware quietly 'phoning home' to an attacker. *(+9.7 points of confidence)*",
+    "top_shapley": {
+      "beacon_cv": 0.2213,
+      "top_dst_share": 0.13,
+      "uniq_dst_ips": 0.1296,
+      "bytes_out": 0.0971,
+      "file_write_rate": 0.0925,
+      "dns_mean_entropy": 0.0715,
+      "bytes_in": 0.0588,
+      "offhours": 0.0171
+    },
+    "actions": [
+      {
+        "action": "Sinkhole C2 domain & block destination IP at perimeter",
+        "code": "block_ioc",
+        "mode": "AUTO"
+      },
+      {
+        "action": "Isolate host from network via EDR",
+        "code": "isolate_host",
+        "mode": "AUTO"
+      },
+      {
+        "action": "Collect memory image for forensics",
+        "code": "collect_forensics",
+        "mode": "AUTO"
+      },
+      {
+        "action": "Open incident ticket",
+        "code": "ticket",
+        "mode": "AUTO"
+      }
+    ]
+  },
+  "alerts_generated": 377,
+  "alerts_explained": 37,
+  "auto_vs_approval": {
+    "AUTO": 1463,
+    "PENDING_ANALYST_APPROVAL": 75
+  },
+  "adversarial": {
+    "attacked_samples": 140,
+    "clean_detection_baseline": 0.9357142857142857,
+    "evasion_rate_baseline_rf": 1.0,
+    "evasion_rate_baseline_hybrid": 0.2357142857142857,
+    "evasion_rate_hardened_rf": 0.36428571428571427,
+    "evasion_rate_hardened_hybrid": 0.07857142857142857,
+    "train_time_evasion_history": [
+      1.0,
+      0.7095238095238096
+    ],
+    "hardened_macro_f1_clean": 0.9583966864729775,
+    "hardened_fpr_clean": 0.057,
+    "features_most_manipulated": {
+      "uniq_dst_ips": 0.707,
+      "mean_duration": 0.379,
+      "top_dst_share": 0.25,
+      "beacon_cv": 0.121,
+      "bytes_in": 0.007,
+      "out_in_ratio": 0.007
+    }
+  },
+  "poisoning": {
+    "flipped_labels": 84,
+    "flip_fraction_of_c2": 0.4,
+    "c2_recall_clean": 0.8857142857142857,
+    "c2_recall_poisoned": 0.8142857142857143,
+    "c2_recall_after_sanitisation": 0.8428571428571429,
+    "poisoned_samples_removed": 77,
+    "genuine_benign_removed": 60
+  }
+}
